@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pulse Bustit — Promo Flerni</title>
+  <style>
+    :root{
+      --bg1:#0b0f1a;
+      --bg2:#071226;
+      --bg3:#001a33;
+      --blue:#1ea4ff;
+      --cyan:#46e0ff;
+      --electric:#5ac8ff;
+      --ink:#000814;
+      --glow: drop-shadow(0 0 12px rgba(70,224,255,.35))
+              drop-shadow(0 0 40px rgba(30,164,255,.25));
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      color: #e8f3ff;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+      background:
+        radial-gradient(1200px 600px at 20% 10%, rgba(30,164,255,.10), transparent 60%),
+        radial-gradient(800px 800px at 80% 80%, rgba(70,224,255,.08), transparent 60%),
+        linear-gradient(135deg, var(--ink), var(--bg1) 40%, var(--bg2) 65%, var(--bg3));
+      overflow: hidden;
+      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+    }
+
+    /* Subtle animated gradient film */
+    .film {
+      position: fixed;
+      inset: -10vmax;
+      background:
+        conic-gradient(from 0deg at 50% 50%,
+          rgba(30,164,255,.20),
+          rgba(0,0,0,0) 25%,
+          rgba(70,224,255,.15) 50%,
+          rgba(0,0,0,0) 75%,
+          rgba(30,164,255,.20));
+      mix-blend-mode: screen;
+      filter: blur(40px) saturate(110%);
+      animation: spin 28s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Ambient grain for depth */
+    .grain {
+      position: fixed;
+      inset: 0;
+      background-image: var(--grain);
+      background-size: 120px 120px;
+      mix-blend-mode: overlay;
+      opacity: .20;
+      pointer-events: none;
+      animation: drift 8s linear infinite alternate;
+    }
+    @keyframes drift {
+      from { transform: translate3d(-2%, -2%, 0); }
+      to   { transform: translate3d(2%, 2%, 0); }
+    }
+
+    /* Center stage */
+    .stage {
+      position: relative;
+      height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 4vmin;
+    }
+
+    /* Glass core */
+    .core {
+      position: relative;
+      width: min(900px, 92vw);
+      border-radius: 28px;
+      padding: clamp(28px, 6vmin, 48px);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border: 1px solid rgba(90,200,255,.18);
+      box-shadow:
+        0 30px 80px rgba(0, 20, 40, .55),
+        inset 0 1px 0 rgba(255,255,255,.10),
+        inset 0 0 40px rgba(30,164,255,.10);
+      backdrop-filter: blur(16px) saturate(120%);
+      isolation: isolate;
+    }
+
+    /* Orbit rings for sci-fi vibe */
+    .core::before, .core::after{
+      content: "";
+      position: absolute;
+      inset: -6vmin;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .core::before{
+      border: 2px dashed rgba(90,200,255,.25);
+      animation: orbit 16s linear infinite;
+      filter: var(--glow);
+    }
+    .core::after{
+      border: 2px solid rgba(30,164,255,.12);
+      animation: orbit 22s linear infinite reverse;
+    }
+    @keyframes orbit {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Title: Pulse Bustit */
+    .title {
+      margin: 0 0 18px;
+      font-size: clamp(42px, 8.2vw, 92px);
+      line-height: 1.02;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      display: inline-block;
+      background: linear-gradient(90deg, #74d2ff, #1ea4ff 40%, #46e0ff 60%, #74d2ff);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: var(--glow);
+      animation: shine 6s ease-in-out infinite, pulse 2.4s ease-in-out infinite;
+    }
+    @keyframes shine {
+      0%, 100% { background-position: 0% 50%; }
+      50%      { background-position: 100% 50%; }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: translateZ(0) scale(1); text-shadow: 0 0 0 rgba(90,200,255,0); }
+      50%      { transform: translateZ(0) scale(1.02); text-shadow: 0 0 24px rgba(90,200,255,.6); }
+    }
+
+    /* Divider line */
+    .divider {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent, rgba(90,200,255,.30), transparent);
+      margin: 18px 0 22px;
+    }
+
+    /* Promo line */
+    .promo {
+      margin: 0 0 12px;
+      font-size: clamp(16px, 2.6vw, 22px);
+      color: #bfe7ff;
+      letter-spacing: .02em;
+      opacity: .95;
+      position: relative;
+      padding-left: 10px;
+    }
+    .promo::before{
+      content: "";
+      position: absolute;
+      left: 0; top: 50%;
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: #46e0ff;
+      box-shadow: 0 0 12px rgba(70,224,255,.8);
+      transform: translateY(-50%);
+      animation: blink 1.8s infinite ease-in-out;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: .25; }
+      50%      { opacity: 1; }
+    }
+
+    /* Feature list with trail underline */
+    .features {
+      margin: 0;
+      font-size: clamp(14px, 2.2vw, 18px);
+      color: #a9d9ff;
+      letter-spacing: .01em;
+      opacity: .9;
+      position: relative;
+      display: inline-block;
+    }
+    .features::after{
+      content:"";
+      position: absolute;
+      left: 0; bottom: -8px;
+      width: 100%; height: 2px;
+      background:
+        linear-gradient(90deg,
+          rgba(70,224,255,0) 0%,
+          rgba(70,224,255,.85) 40%,
+          rgba(30,164,255,.85) 60%,
+          rgba(30,164,255,0) 100%);
+      filter: drop-shadow(0 0 8px rgba(70,224,255,.6));
+      animation: sweep 3.2s ease-in-out infinite;
+      transform-origin: left;
+    }
+    @keyframes sweep {
+      0%   { transform: scaleX(0); opacity: .0; }
+      12%  { transform: scaleX(.2); opacity: .6; }
+      50%  { transform: scaleX(1); opacity: 1; }
+      88%  { transform: scaleX(.2); opacity: .6; }
+      100% { transform: scaleX(0); opacity: .0; }
+    }
+
+    /* Floating particles (pure CSS) */
+    .spark {
+      position: absolute;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #eaffff 0%, #46e0ff 40%, rgba(0,0,0,0) 70%);
+      filter: drop-shadow(0 0 10px rgba(70,224,255,.9));
+      opacity: .75;
+      animation: float var(--t) linear infinite;
+      transform: translate3d(var(--x), var(--y), 0) scale(var(--s));
+      mix-blend-mode: screen;
+    }
+    @keyframes float {
+      0%   { transform: translate3d(var(--x), var(--y), 0) scale(var(--s)); }
+      50%  { transform: translate3d(calc(var(--x) + 2vmin), calc(var(--y) - 2vmin), 0) scale(calc(var(--s)*1.15)); }
+      100% { transform: translate3d(var(--x), var(--y), 0) scale(var(--s)); }
+    }
+
+    /* Responsive niceties */
+    @media (max-width: 520px){
+      .core { border-radius: 22px; padding: 24px; }
+      .divider { margin: 14px 0 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="film" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main class="stage">
+    <section class="core" aria-label="Pulse Bustit promo">
+      <h1 class="title">Pulse Bustit</h1>
+
+      <div class="divider"></div>
+
+      <p class="promo"><strong>Promo — Flerni.</strong> Лучший визуальный мод для майнкрафт funtime</p>
+
+      <p class="features">
+        Aspect ratio, jump circle, trails, ft helper, autoswap. Разрешен на всех серверах!
+      </p>
+    </section>
+
+    <!-- Decorative sparks -->
+    <div class="spark" style="--x:-20vmin; --y:-26vmin; --s:.9; --t:9s;"></div>
+    <div class="spark" style="--x:12vmin;  --y:-30vmin; --s:1.2; --t:12s;"></div>
+    <div class="spark" style="--x:-34vmin; --y:18vmin;  --s:.8; --t:11s;"></div>
+    <div class="spark" style="--x:28vmin;  --y:22vmin;  --s:1.05; --t:10s;"></div>
+    <div class="spark" style="--x:-4vmin;  --y:8vmin;   --s:.7; --t:8s;"></div>
+  </main>
+</body>
+</html>
